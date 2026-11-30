@@ -327,7 +327,8 @@ datasets:
       beta_tor_normal:
         source: "EFM_BETAN" 
         units: "dimensionless"
-        description: "Normalised toroidal beta from EFIT, beta_tor[%] * a[m] * B_vac[T] / Ip[MA], with B_vac the vacuum toroidal field at the geometric axis of the boundary"
+        imas: "equilibrium.time_slice[:].global_quantities.beta_normal"
+        description: "Normalised toroidal beta from EFIT, beta_tor[%] * a[m] * B_vac[T] / Ip[MA], with B_vac the vacuum toroidal field at the geometric axis of the boundary. IMAS uses b0 at r0 instead: IMAS beta_normal = beta_tor_normal * bvac_r / geometric_axis_r"
         dimensions:
           time:
             imas: "equilibrium.time_slice[:].time"
@@ -335,6 +336,7 @@ datasets:
       beta_pol:
         source: "EFM_BETAP" 
         units: "dimensionless"
+        imas: "equilibrium.time_slice[:].global_quantities.beta_pol"
         description: "Poloidal beta from EFIT, 2 mu0 <p> / <B_p>^2, with <p> the volume-averaged pressure and <B_p> the poloidal field averaged along the boundary. Not the IMAS definition 4 int(p dV) / [R_0 * mu_0 * Ip^2]"
         dimensions:
           time:
@@ -344,7 +346,8 @@ datasets:
         source: "EFM_BETAT" 
         units: "percent"
         target_units: "dimensionless"
-        description: "Toroidal beta from EFIT, 2 mu0 <p> / B_vac^2, with <p> the volume-averaged pressure and B_vac the vacuum toroidal field at the geometric axis of the boundary. EFIT stores it in percent; converted to a fraction"
+        imas: "equilibrium.time_slice[:].global_quantities.beta_tor"
+        description: "Toroidal beta from EFIT, 2 mu0 <p> / B_vac^2, with <p> the volume-averaged pressure and B_vac the vacuum toroidal field at the geometric axis of the boundary. EFIT stores it in percent; converted to a fraction. IMAS uses b0 at r0 instead: IMAS beta_tor = beta_tor * (bvac_r / geometric_axis_r)^2"
         dimensions:
           time:
             imas: "equilibrium.time_slice[:].time"

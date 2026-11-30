@@ -1199,7 +1199,8 @@ datasets:
       inner_lower_heat_flux_parallel:
         source: "ALP_INNER_LO_POWER"
         imas: "langmuir_probes.embedded[:].heat_flux_parallel.data"
-        units: "W/m^2"  # raw MAST ALP calibration units are unverified; slot uses the IMAS-native unit
+        units: "kW/m^2"
+        target_units: "W/m^2"
         description: "Parallel heat flux at the inner lower target"
         dimension_order: ['inner_lower_probe_channel', 'time']
         dimensions:
@@ -1282,7 +1283,8 @@ datasets:
       outer_lower_heat_flux_parallel:
         source: "ALP_OUTER_LO_POWER"
         imas: "langmuir_probes.embedded[:].heat_flux_parallel.data"
-        units: "W/m^2"  # raw MAST ALP calibration units are unverified; slot uses the IMAS-native unit
+        units: "kW/m^2"
+        target_units: "W/m^2"
         description: "Parallel heat flux at the outer lower target"
         dimension_order: ['outer_lower_probe_channel', 'time']
         dimensions:
@@ -1365,7 +1367,8 @@ datasets:
       outer_upper_heat_flux_parallel:
         source: "ALP_OUTER_UP_POWER"
         imas: "langmuir_probes.embedded[:].heat_flux_parallel.data"
-        units: "W/m^2"  # raw MAST ALP calibration units are unverified; slot uses the IMAS-native unit
+        units: "kW/m^2"
+        target_units: "W/m^2"
         description: "Parallel heat flux at the outer upper target"
         dimension_order: ['outer_upper_probe_channel', 'time']
         dimensions:

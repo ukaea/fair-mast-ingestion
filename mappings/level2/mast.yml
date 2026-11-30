@@ -326,8 +326,8 @@ datasets:
 
       beta_tor_normal:
         source: "EFM_BETAN" 
-        imas: "equilibrium.time_slice[:].global_quantities.beta_tor_normal"
-        description: "Normalized toroidal beta, defined as 100 * beta_tor * a[m] * B0 [T] / ip [MA]"
+        units: "dimensionless"
+        description: "Normalised toroidal beta from EFIT, beta_tor[%] * a[m] * B_vac[T] / Ip[MA], with B_vac the vacuum toroidal field at the geometric axis of the boundary"
         dimensions:
           time:
             imas: "equilibrium.time_slice[:].time"
@@ -335,17 +335,16 @@ datasets:
       beta_pol:
         source: "EFM_BETAP" 
         units: "dimensionless"
-        imas: "equilibrium.time_slice[:].global_quantities.beta_pol"
-        description: "Poloidal beta. Defined as betap = 4 int(p dV) / [R_0 * mu_0 * Ip^2]"
+        description: "Poloidal beta from EFIT, 2 mu0 <p> / <B_p>^2, with <p> the volume-averaged pressure and <B_p> the poloidal field averaged along the boundary. Not the IMAS definition 4 int(p dV) / [R_0 * mu_0 * Ip^2]"
         dimensions:
           time:
             imas: "equilibrium.time_slice[:].time"
 
       beta_tor:
         source: "EFM_BETAT" 
-        units: "dimensionless"
-        imas: "equilibrium.time_slice[:].global_quantities.beta_tor"
-        description: "Toroidal beta, defined as the volume-averaged total perpendicular pressure divided by (B0^2/(2*mu0)), i.e. beta_toroidal = 2 mu0 int(p dV) / V / B0^2"
+        units: "percent"
+        target_units: "dimensionless"
+        description: "Toroidal beta from EFIT, 2 mu0 <p> / B_vac^2, with <p> the volume-averaged pressure and B_vac the vacuum toroidal field at the geometric axis of the boundary. EFIT stores it in percent; converted to a fraction"
         dimensions:
           time:
             imas: "equilibrium.time_slice[:].time"
@@ -438,7 +437,7 @@ datasets:
 
       psi_axis:
         source: "EFM_PSI_AXIS"
-        units: 'Wb'
+        units: 'Wb/rad'
         imas: "equilibrium.time_slice[:].global_quantities.psi_axis"
         description: "Poloidal flux at the magnetic axis"
         dimensions:
@@ -447,7 +446,7 @@ datasets:
 
       psi_boundary:
         source: "EFM_PSI_BOUNDARY"
-        units: 'Wb'
+        units: 'Wb/rad'
         imas: "equilibrium.time_slice[:].global_quantities.psi_boundary"
         description: "Poloidal flux at the selected plasma boundary"
         dimensions:
@@ -463,7 +462,7 @@ datasets:
           time:
             imas: "equilibrium.time_slice[:].time"
       q90:
-        source: "EFM_Q_100" 
+        source: "EFM_Q_90" 
         units: 'dimensionless'
         dimensions:
           time:

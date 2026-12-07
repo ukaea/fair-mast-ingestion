@@ -114,6 +114,28 @@ def _true_times(values):
     return even if np.abs(times - even).max() <= tol else times
 
 
+def built_by_adding(t: np.ndarray) -> bool:
+    """Is this float32 axis UDA's running-sum rebuild?
+
+    Adding one step over and over rounds it the same way throughout each
+    power-of-two range of |t|, so every gap in that range is identical.
+    """
+    if t.dtype != np.float32 or t.size < 3:
+        return False
+    # An even axis whose step is a whole number of float32 steps also has one gap
+    # per range (pf_passive on 30421), but `_float64_axis` rebuilds any axis
+    # within 4 float32 steps of straight; only a running sum bends further
+    straight = np.linspace(float(t[0]), float(t[-1]), t.size)
+    if np.abs(t - straight).max() <= 4 * float(np.spacing(np.abs(t).max())):
+        return False
+    t = t[t != 0]
+    ranges = 2 * np.frexp(t)[1] + (t < 0)
+    return any(
+        (ranges == r).sum() > 20 and np.unique(np.diff(t[ranges == r])).size == 1
+        for r in np.unique(ranges)
+    )
+
+
 def _held(native, dim, grid):
     """Which native sample a zero-order hold puts at each grid point.
 
@@ -182,6 +204,17 @@ def test_time_matches_uda(mapping, group, shot):
     profiles, published = _read(shot, group)
     if not profiles:
         pytest.skip(f"{group} has no data for shot {shot}")
+
+    info = mapping.datasets[group]
+    summed = [
+        (name, dim)
+        for name, native in profiles.items()
+        for dim, p in (info.interpolate or {}).items()
+        if dim in native.dims
+        and p.method != "none"
+        and built_by_adding(native[dim].values)
+    ]
+    assert summed == [], f"float32 time axes built as a running sum: {summed}"
 
     mismatched, lost = _check_time(profiles, published, mapping, group)
 
